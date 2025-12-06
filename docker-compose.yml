@@ -1,0 +1,26 @@
+services:
+  discounts:
+    image: client:latest-v4
+    build: 
+      context: ./dis-client
+      dockerfile: Dockerfile
+    container_name: cliente_descuentos
+    ports:
+      - "3000:80"
+    networks:
+      - i2ex-JDGH-net
+
+
+  calculator:
+    image: calculator:latest-v4
+    build: ./dis-server
+    container_name: servicio_descuentos
+    ports:
+      - "8081:8080"
+    networks:
+      - i2ex-JDGH-net
+    
+
+networks:
+  i2ex-JDGH-net:
+    external: true
